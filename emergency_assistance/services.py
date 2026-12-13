@@ -24,25 +24,29 @@ class RequestService:
     # ------------------------------------------------------------------ helpers
 
     def _request_dict(self, request: Request) -> dict:
+        # Access relationship attributes while session is still active
+        created_by_identity = request.created_by.identity if request.created_by_id and request.created_by else None
+        approved_by_identity = request.approved_by.identity if request.approved_by_id and request.approved_by else None
+        paid_by_identity = request.paid_by.identity if request.paid_by_id and request.paid_by else None
         return {
-            "id": request.id,
+            "request_id": request.id,
             "nonprofit_id": request.nonprofit_id,
             "participant_id": request.participant_id,
             "fund_id": request.fund_id,
             "amount_usd": cents_to_usd(request.amount_cents),
             "purpose": request.purpose,
             "state": request.state.value,
-            "created_by_id": request.created_by_id,
+            "created_by": created_by_identity,
             "created_at": request.created_at.isoformat() if request.created_at else None,
-            "approved_by_id": request.approved_by_id,
+            "approved_by": approved_by_identity,
             "approved_at": request.approved_at.isoformat() if request.approved_at else None,
-            "paid_by_id": request.paid_by_id,
+            "paid_by": paid_by_identity,
             "paid_at": request.paid_at.isoformat() if request.paid_at else None,
         }
 
     def _fund_dict(self, fund: Fund) -> dict:
         return {
-            "id": fund.id,
+            "fund_id": fund.id,
             "nonprofit_id": fund.nonprofit_id,
             "name": fund.name,
             "allocation_usd": cents_to_usd(fund.allocation_cents),
@@ -54,7 +58,7 @@ class RequestService:
 
     def _participant_dict(self, participant: Participant) -> dict:
         return {
-            "id": participant.id,
+            "participant_id": participant.id,
             "nonprofit_id": participant.nonprofit_id,
             "name": participant.name,
             "email": participant.email,
@@ -144,8 +148,6 @@ class RequestService:
                 )
 
             # Atomic conditional UPDATE: only succeeds if the fund still has enough room.
-            # This prevents a TOCTOU race where two concurrent sessions both pass the
-            # balance check above but only one should win.
             result = self._session.execute(
                 update(Fund)
                 .where(
@@ -156,7 +158,6 @@ class RequestService:
                 .values(committed_cents=Fund.committed_cents + request.amount_cents)
             )
             if result.rowcount == 0:
-                # Another concurrent transaction committed first; re-read for accurate message.
                 self._session.expire(fund)
                 raise InsufficientFundsError(
                     f"Insufficient funds: available {cents_to_usd(fund.available_cents)}, "
@@ -171,9 +172,10 @@ class RequestService:
             request.approved_by_id = self._auth.current_staff.id
             request.approved_at = datetime.utcnow()
             self._session.commit()
-            # Refresh fund so available_cents reflects the committed change.
             self._session.refresh(fund)
-            return self._request_dict(request)
+            d = self._request_dict(request)
+            d["fund_available_usd"] = cents_to_usd(fund.available_cents)
+            return d
         except Exception:
             self._session.rollback()
             raise
@@ -192,7 +194,10 @@ class RequestService:
             request.approved_by_id = self._auth.current_staff.id
             request.approved_at = datetime.utcnow()
             self._session.commit()
-            return self._request_dict(request)
+            d = self._request_dict(request)
+            d["rejected_by"] = request.approved_by.identity if request.approved_by else None
+            d["rejected_at"] = request.approved_at.isoformat() if request.approved_at else None
+            return d
         except Exception:
             self._session.rollback()
             raise
@@ -215,7 +220,14 @@ class RequestService:
             request.paid_by_id = self._auth.current_staff.id
             request.paid_at = datetime.utcnow()
             self._session.commit()
-            return self._request_dict(request)
+            self._session.refresh(fund)
+            # Capture fund values before session may be closed by caller
+            fund_committed_usd = cents_to_usd(fund.committed_cents)
+            fund_paid_usd = cents_to_usd(fund.paid_cents)
+            d = self._request_dict(request)
+            d["fund_committed_usd"] = fund_committed_usd
+            d["fund_paid_usd"] = fund_paid_usd
+            return d
         except Exception:
             self._session.rollback()
             raise

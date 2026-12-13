@@ -84,35 +84,35 @@ class TestCaseWorkerPermissions:
     def test_can_create_request(self, db_session, seed, monkeypatch):
         svc = make_service(db_session, "np1_cw", monkeypatch)
         result = svc.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        assert "id" in result
+        assert "request_id" in result
 
     def test_cannot_approve(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         with pytest.raises(AuthorizationError):
             svc_cw.approve_request(request_id)
 
     def test_cannot_reject(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         with pytest.raises(AuthorizationError):
             svc_cw.reject_request(request_id)
 
     def test_cannot_pay(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         with pytest.raises(AuthorizationError):
             svc_cw.record_payment(request_id)
 
     def test_can_get_request(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         fetched = svc_cw.get_request(request_id)
-        assert fetched["id"] == request_id
+        assert fetched["request_id"] == request_id
 
     def test_can_list_requests(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
@@ -126,7 +126,7 @@ class TestProgramManagerPermissions:
     def _create_pending(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        return result["id"]
+        return result["request_id"]
 
     def test_can_approve(self, db_session, seed, monkeypatch):
         request_id = self._create_pending(db_session, seed, monkeypatch)
@@ -171,7 +171,7 @@ class TestFinanceStaffPermissions:
     def _create_and_approve(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         svc_pm = make_service(db_session, "np1_pm", monkeypatch)
         svc_pm.approve_request(request_id)
         return request_id
@@ -190,7 +190,7 @@ class TestFinanceStaffPermissions:
     def test_cannot_approve(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         svc_fs = make_service(db_session, "np1_fs", monkeypatch)
         with pytest.raises(AuthorizationError):
             svc_fs.approve_request(request_id)
@@ -198,7 +198,7 @@ class TestFinanceStaffPermissions:
     def test_cannot_reject(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         svc_fs = make_service(db_session, "np1_fs", monkeypatch)
         with pytest.raises(AuthorizationError):
             svc_fs.reject_request(request_id)
@@ -221,7 +221,7 @@ class TestMultiTenancy:
         # Create a request under np1
         svc_cw1 = make_service(db_session, "np1_cw", monkeypatch)
         result = svc_cw1.create_request(seed["p1"].id, seed["f1"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         # np2 manager tries to get np1's request
         svc_pm2 = make_service(db_session, "np2_pm", monkeypatch)

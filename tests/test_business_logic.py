@@ -66,7 +66,7 @@ class TestStateMachineValidTransitions:
     def test_pending_to_approved(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "50.00", "Test purpose")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         approved = svc_pm.approve_request(request_id)
@@ -75,7 +75,7 @@ class TestStateMachineValidTransitions:
     def test_pending_to_rejected(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "50.00", "Test purpose")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         rejected = svc_pm.reject_request(request_id)
@@ -84,7 +84,7 @@ class TestStateMachineValidTransitions:
     def test_approved_to_paid(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "50.00", "Test purpose")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.approve_request(request_id)
@@ -100,7 +100,7 @@ class TestStateMachineInvalidTransitions:
     def _create_and_approve(self, db_session, seed, monkeypatch, amount="50.00"):
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, amount, "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.approve_request(request_id)
         return request_id
@@ -122,7 +122,7 @@ class TestStateMachineInvalidTransitions:
     def test_rejected_to_approved(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.reject_request(request_id)
         with pytest.raises(StateError):
@@ -152,7 +152,7 @@ class TestFundBalanceAfterApproval:
 
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, fund.id, "100.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.approve_request(request_id)
@@ -166,7 +166,7 @@ class TestFundBalanceAfterApproval:
 
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, fund.id, "100.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.approve_request(request_id)
@@ -179,7 +179,7 @@ class TestFundBalanceAfterApproval:
 
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, fund.id, "100.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.approve_request(request_id)
@@ -194,7 +194,7 @@ class TestFundBalanceAfterPayment:
     def _create_approve(self, db_session, seed, monkeypatch, amount="100.00"):
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, amount, "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.approve_request(request_id)
         return request_id
@@ -250,7 +250,7 @@ class TestInsufficientFunds:
         # Fund has $1000 allocation; request $20 more than allocation
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "1100.00", "Too expensive")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         with pytest.raises(InsufficientFundsError):
@@ -259,7 +259,7 @@ class TestInsufficientFunds:
     def test_request_stays_pending_on_failure(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "1100.00", "Too expensive")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         try:
@@ -277,7 +277,7 @@ class TestInsufficientFunds:
 
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, fund.id, "1100.00", "Too expensive")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         try:
@@ -300,7 +300,7 @@ class TestRejectionLeavesBalancesUnchanged:
 
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, fund.id, "50.00", "Test rejection")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.reject_request(request_id)
@@ -316,7 +316,7 @@ class TestMonetaryConversion:
     def test_usd_to_cents_roundtrip(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "test_caseworker", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "12.34", "Roundtrip test")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "test_manager", monkeypatch)
         svc_pm.approve_request(request_id)

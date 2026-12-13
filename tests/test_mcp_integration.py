@@ -74,7 +74,7 @@ class TestFullWorkflow:
         # 1. Create request as caseworker
         svc_cw = make_service(db_session, "int_cw", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "100.00", "Emergency rent")
-        request_id = result["id"]
+        request_id = result["request_id"]
         assert result["state"] == "pending"
 
         # 2. Approve as manager
@@ -94,6 +94,7 @@ class TestFullWorkflow:
         assert paid["state"] == "paid"
         assert paid["amount_usd"] == "100.00"
         assert summary["paid_usd"] == "100.00"
+        assert "fund_id" in summary
         assert summary["request_counts"]["paid"] == 1
 
 
@@ -103,7 +104,7 @@ class TestRepeatedTransitions:
     def test_double_approve_raises_state_error(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "int_cw", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "int_pm", monkeypatch)
         svc_pm.approve_request(request_id)
@@ -114,7 +115,7 @@ class TestRepeatedTransitions:
     def test_double_pay_raises_state_error(self, db_session, seed, monkeypatch):
         svc_cw = make_service(db_session, "int_cw", monkeypatch)
         result = svc_cw.create_request(seed["participant"].id, seed["fund"].id, "50.00", "Test")
-        request_id = result["id"]
+        request_id = result["request_id"]
 
         svc_pm = make_service(db_session, "int_pm", monkeypatch)
         svc_pm.approve_request(request_id)
