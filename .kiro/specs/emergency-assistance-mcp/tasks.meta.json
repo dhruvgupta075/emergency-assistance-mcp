@@ -1,0 +1,953 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Initialize Python project structure with emergency_assistance package": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544221
+      },
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180556373
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180761689
+      }
+    ],
+    "1.2 Create requirements.txt with pinned dependencies (FastMCP, SQLAlchemy, pytest)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544282
+      },
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180557871
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180762559
+      }
+    ],
+    "1.3 Set up .gitignore for Python, SQLite databases, and virtual environments": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544312
+      },
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180559367
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180763523
+      }
+    ],
+    "1.4 Create README.md with setup, run, and test instructions": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544339
+      },
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180560508
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180763982
+      }
+    ],
+    "2.1 Implement SQLAlchemy Base and engine configuration in database.py": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544407
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180770116
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185201412
+      }
+    ],
+    "2.2 Create Nonprofit model with id, name, created_at fields": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544431
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185213833
+      }
+    ],
+    "2.3 Create Staff model with identity, role enum, and nonprofit foreign key": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544456
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185216154
+      }
+    ],
+    "2.4 Create Participant model with nonprofit foreign key": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544479
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185218195
+      }
+    ],
+    "2.5 Create Fund model with allocation_cents, committed_cents, paid_cents fields": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544500
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185220073
+      }
+    ],
+    "2.6 Create Request model with state enum, amount_cents, audit fields (created_by, approved_by, paid_by)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544528
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185222818
+      }
+    ],
+    "2.7 Add database constraints (foreign keys, check constraints for positive amounts)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544560
+      }
+    ],
+    "2.8 Add indexes on nonprofit_id columns and unique constraint on Staff.identity": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544582
+      }
+    ],
+    "2.9 Implement database initialization function that creates tables on first run": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544606
+      }
+    ],
+    "3.1 Implement usd_to_cents() conversion function with Decimal validation": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544629
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180772290
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185199310
+      }
+    ],
+    "3.2 Implement cents_to_usd() conversion function with proper formatting": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544649
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180773782
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185199921
+      }
+    ],
+    "3.3 Add validation for positive amounts and proper decimal places": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544672
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180775639
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185200881
+      }
+    ],
+    "3.4 Write unit tests for monetary conversions and edge cases": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544694
+      },
+      {
+        "executionId": "6efafcd3-f63f-4a30-afd0-812e5508835e",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180777725
+      },
+      {
+        "executionId": "087ed301-82e7-4858-8ad0-746d32410885",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797185198673
+      }
+    ],
+    "4.1 Implement AuthService class in auth.py": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544716
+      }
+    ],
+    "4.2 Add _resolve_identity() method to read MCP_USER_IDENTITY environment variable": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544739
+      }
+    ],
+    "4.3 Add staff lookup by identity with proper error handling for missing/unknown identities": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544764
+      }
+    ],
+    "4.4 Implement get_current_staff() method returning Staff object": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544783
+      }
+    ],
+    "4.5 Add authentication error handling for missing environment variable": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544806
+      }
+    ],
+    "4.6 Write unit tests for identity resolution with valid/invalid identities": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544844
+      }
+    ],
+    "5.1 Add require_role() method to AuthService with allowed roles parameter": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544872
+      }
+    ],
+    "5.2 Implement check_nonprofit_access() method for entity validation": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544893
+      }
+    ],
+    "5.3 Add filter_by_nonprofit() method for query filtering": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544914
+      }
+    ],
+    "5.4 Create authorization error classes with proper error codes": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544933
+      }
+    ],
+    "5.5 Write unit tests for role checking and cross-nonprofit access prevention": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544956
+      }
+    ],
+    "6.1 Create RequestService class in services.py": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544979
+      }
+    ],
+    "6.2 Implement create_request() with validation and initial Pending state": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180544997
+      }
+    ],
+    "6.3 Implement approve_request() with SELECT FOR UPDATE locking": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545019
+      }
+    ],
+    "6.4 Add fund availability check in approve_request()": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545038
+      }
+    ],
+    "6.5 Implement fund balance updates (committed_cents increment) in approve_request()": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545062
+      }
+    ],
+    "6.6 Implement reject_request() with state validation (no fund changes)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545086
+      }
+    ],
+    "6.7 Implement record_payment() with committed → paid fund balance transfer": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545109
+      }
+    ],
+    "6.8 Add state transition validation for all operations": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545131
+      }
+    ],
+    "6.9 Implement audit trail updates (created_by, approved_by, paid_by timestamps)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545155
+      }
+    ],
+    "6.10 Write unit tests for state machine transitions": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545192
+      }
+    ],
+    "7.1 Implement get_request() with nonprofit access check": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545214
+      }
+    ],
+    "7.2 Implement list_requests() with optional state, participant_id, fund_id filters": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545239
+      }
+    ],
+    "7.3 Implement get_participant() with nonprofit access check": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545261
+      }
+    ],
+    "7.4 Implement list_participants() scoped to current nonprofit": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545281
+      }
+    ],
+    "7.5 Implement get_fund() with balance calculation (available_cents)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545306
+      }
+    ],
+    "7.6 Implement list_funds() scoped to current nonprofit": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545330
+      }
+    ],
+    "7.7 Implement get_fund_summary() with request count aggregation by state": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545350
+      }
+    ],
+    "7.8 Write unit tests for query filtering and nonprofit scoping": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545372
+      }
+    ],
+    "8.1 Set up FastMCP server in server.py with stdio transport": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545397
+      }
+    ],
+    "8.2 Define create_request tool with input schema and case worker authorization": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545419
+      }
+    ],
+    "8.3 Define approve_request tool with input schema and program manager authorization": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545440
+      }
+    ],
+    "8.4 Define reject_request tool with input schema and program manager authorization": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545463
+      }
+    ],
+    "8.5 Define record_payment tool with input schema and finance staff authorization": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545486
+      }
+    ],
+    "8.6 Define get_request tool with input schema (all roles)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545518
+      }
+    ],
+    "8.7 Define list_requests tool with optional filter parameters (all roles)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545548
+      }
+    ],
+    "8.8 Define get_participant tool with input schema (all roles)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545572
+      }
+    ],
+    "8.9 Define list_participants tool (all roles)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545595
+      }
+    ],
+    "8.10 Define get_fund tool with input schema (all roles)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545619
+      }
+    ],
+    "8.11 Define list_funds tool (all roles)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545639
+      }
+    ],
+    "8.12 Define get_fund_summary tool with input schema (all roles)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545663
+      }
+    ],
+    "8.13 Add error handling and formatting for all tools": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545689
+      }
+    ],
+    "8.14 Implement structured error responses with error codes": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545713
+      }
+    ],
+    "9.1 Create seed_data.py with reset_database() function": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545736
+      }
+    ],
+    "9.2 Implement database clearing and schema recreation": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545759
+      }
+    ],
+    "9.3 Create two nonprofit organizations (e.g., \"Community Bridge\", \"Helping Hands\")": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545781
+      }
+    ],
+    "9.4 Create three staff members per nonprofit with fixture identities (nonprofit1_caseworker, nonprofit1_manager, nonprofit1_finance, nonprofit2_caseworker, etc.)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545805
+      }
+    ],
+    "9.5 Create 5 participants per nonprofit with realistic data": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545828
+      }
+    ],
+    "9.6 Create 3-4 funds per nonprofit with varied allocations (some with low balances)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545849
+      }
+    ],
+    "9.7 Create 3-5 existing requests per nonprofit in various states (pending, approved, paid, rejected)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545872
+      }
+    ],
+    "9.8 Add CLI command to run reset independently (python -m emergency_assistance.seed_data)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545893
+      }
+    ],
+    "9.9 Test reset command for idempotency and data consistency": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545916
+      }
+    ],
+    "10.1 Define error hierarchy (ValidationError, AuthenticationError, AuthorizationError, StateError, InsufficientFundsError, NotFoundError)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545939
+      }
+    ],
+    "10.2 Implement structured error response format with code, message, details": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545966
+      }
+    ],
+    "10.3 Add input validation with detailed field-level error messages": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180545990
+      }
+    ],
+    "10.4 Implement transaction rollback on errors to ensure atomicity": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546014
+      }
+    ],
+    "10.5 Add error logging without exposing sensitive details in responses": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546037
+      }
+    ],
+    "10.6 Write unit tests for each error type and rollback behavior": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546062
+      }
+    ],
+    "11.1 Create test_business_logic.py with pytest fixtures": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546090
+      }
+    ],
+    "11.2 Test valid state transitions (Pending→Approved, Pending→Rejected, Approved→Paid)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546116
+      }
+    ],
+    "11.3 Test invalid state transitions (Approved→Rejected, Paid→Approved, etc.)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546139
+      }
+    ],
+    "11.4 Test fund balance calculations after approval": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546166
+      }
+    ],
+    "11.5 Test fund balance calculations after payment": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546197
+      }
+    ],
+    "11.6 Test fund balance invariant (committed + paid + available = allocation)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546233
+      }
+    ],
+    "11.7 Test insufficient funding scenario (approval fails, request stays Pending)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546256
+      }
+    ],
+    "11.8 Test monetary conversion edge cases (cents rounding, decimal precision)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546279
+      }
+    ],
+    "11.9 Test rejection leaves fund balances unchanged": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546302
+      }
+    ],
+    "12.1 Create test_authorization.py with multi-user fixtures": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546322
+      }
+    ],
+    "12.2 Test case worker can create requests but not approve/reject/pay": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546349
+      }
+    ],
+    "12.3 Test program manager can approve/reject but not create/pay": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546372
+      }
+    ],
+    "12.4 Test finance staff can pay but not create/approve/reject": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546400
+      }
+    ],
+    "12.5 Test all roles can read requests, participants, funds": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546424
+      }
+    ],
+    "12.6 Test cross-nonprofit request access is blocked": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546446
+      }
+    ],
+    "12.7 Test cross-nonprofit participant access is blocked": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546466
+      }
+    ],
+    "12.8 Test cross-nonprofit fund access is blocked": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546493
+      }
+    ],
+    "12.9 Test missing MCP_USER_IDENTITY environment variable fails": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546519
+      }
+    ],
+    "12.10 Test unknown identity in environment variable fails": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546539
+      }
+    ],
+    "13.1 Create test_mcp_integration.py with MCP client test harness": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546564
+      }
+    ],
+    "13.2 Test tool discovery returns all 12 tools with descriptions": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546588
+      }
+    ],
+    "13.3 Test end-to-end workflow: create→approve→pay→get_fund_summary": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546612
+      }
+    ],
+    "13.4 Test repeated approval attempt on same request (idempotency/state check)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546633
+      }
+    ],
+    "13.5 Test repeated payment attempt on same request (idempotency/state check)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546658
+      }
+    ],
+    "13.6 Test concurrent approval race condition with threading": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546682
+      }
+    ],
+    "13.7 Verify exactly one concurrent approval succeeds, others fail with insufficient funds": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546707
+      }
+    ],
+    "13.8 Test input validation errors return proper error format": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546728
+      }
+    ],
+    "13.9 Test authorization errors include required role in message": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546749
+      }
+    ],
+    "14.1 Create demo_client.py script that connects to MCP server via stdio": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546773
+      }
+    ],
+    "14.2 Implement tool discovery and display available tools": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546796
+      }
+    ],
+    "14.3 Demonstrate create_request as case worker": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546820
+      }
+    ],
+    "14.4 Switch to program manager identity and approve request": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546843
+      }
+    ],
+    "14.5 Switch to finance staff identity and record payment": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546866
+      }
+    ],
+    "14.6 Retrieve and display final fund summary": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546892
+      }
+    ],
+    "14.7 Add clear console output showing each step": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546922
+      }
+    ],
+    "14.8 Document how to run demo with different identities": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546956
+      }
+    ],
+    "15.1 Update README.md with complete setup instructions": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546979
+      }
+    ],
+    "15.2 Document all required environment variables": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180546999
+      }
+    ],
+    "15.3 Add run commands for server, tests, demo, reset": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180547023
+      }
+    ],
+    "15.4 Create TESTING.md with requirement-to-test traceability matrix": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180547048
+      }
+    ],
+    "15.5 Document concurrent approval verification approach": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180547072
+      }
+    ],
+    "15.6 Add AI_WORKFLOW.md with three examples (requirements, implementation, debugging)": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180547097
+      }
+    ],
+    "15.7 Document known limitations and future work": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180547120
+      }
+    ],
+    "15.8 Record actual time spent on each phase": [
+      {
+        "executionId": "931729d7-3e79-4ed5-990b-aea10e714446",
+        "chatSessionId": "sess_8a2a412a-fef6-42c3-8678-6609c1bf5c90",
+        "timestamp": 1797180547143
+      }
+    ]
+  }
+}
